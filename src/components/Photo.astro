@@ -1,0 +1,48 @@
+---
+// Shows the photo if it exists in public/, else a labelled placeholder
+// that says which photo is needed. ponytail: build-time check, so add the
+// file and rebuild.
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  src: string;
+  alt: string;
+  need: string;
+  class?: string;
+  eager?: boolean;
+  position?: string;
+}
+const { src, alt, need, class: cls = '', eager = false, position = 'center' } = Astro.props;
+const exists = fs.existsSync(path.join(process.cwd(), 'public', src));
+---
+
+<div class:list={['relative overflow-hidden rounded-sm bg-rule/60', cls]}>
+  {exists ? (
+    <img
+      src={src}
+      alt={alt}
+      class="absolute inset-0 h-full w-full object-cover"
+      style={`object-position:${position}`}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  ) : (
+    <div class="ph absolute inset-0 flex items-end p-4 sm:p-5">
+      <p class="max-w-[30ch] text-sm leading-snug text-steel">
+        <span class="font-semibold text-graphite">Photo needed:</span> {need}
+        <span class="mt-1 block text-xs">public{src}</span>
+      </p>
+    </div>
+  )}
+</div>
+
+<style>
+  .ph {
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent 0 10px,
+      rgb(27 30 32 / 0.05) 10px 11px
+    );
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+const groups = [
+  {
+    title: 'Executives and business leaders',
+    body: 'High-net-worth individuals, celebrities, senior corporate executives and business leaders. Private, individual coaching at The Bay Club, BKC.',
+    focus: ['Strength and long-term physical capacity', 'Movement quality and mobility', 'Programs that fit a demanding schedule'],
+  },
+  {
+    title: 'Athletes',
+    body: 'Experience with racket sports, swimming, basketball and volleyball athletes, working alongside head coaches and allied health professionals.',
+    focus: ['Strength and power development', 'Performance testing', 'Training-load monitoring'],
+  },
+  {
+    title: 'People starting out',
+    body: 'Three years as a personal trainer, coaching people at every fitness level to train with good technique and steady progress.',
+    focus: ['Resistance-training basics', 'Exercise technique', 'Progressive plans matched to your level'],
+  },
+];
+---
+
+<section id="clients" class="border-t border-rule bg-paper px-5 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="display text-5xl sm:text-6xl">Who I coach</h2>
+    <p class="mt-6 max-w-[56ch] text-lg text-steel">
+      The method stays the same for every client: assess first, then build the program around the
+      person.
+    </p>
+
+    <div class="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-rule">
+      {groups.map((g) => (
+        <article class="min-w-0 border-t-4 border-plate pt-6 md:border-t-0 md:px-8 md:pt-0 md:first:pl-0 md:last:pr-0">
+          <h3 class="display text-3xl">{g.title}</h3>
+          <p class="mt-4 leading-relaxed text-steel">{g.body}</p>
+          <ul class="mt-6 space-y-2">
+            {g.focus.map((f) => (
+              <li class="flex gap-3">
+                <span aria-hidden="true" class="mt-[0.7em] h-0.5 w-3 shrink-0 bg-plate"></span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

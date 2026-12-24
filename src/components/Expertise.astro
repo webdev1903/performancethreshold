@@ -1,0 +1,46 @@
+---
+const competencies = [
+  'Strength & conditioning',
+  'Exercise physiology',
+  'Musculoskeletal anatomy & biomechanics',
+  'Movement assessment',
+  'Strength & power development',
+  'Mobility, stability & movement coordination',
+  'Periodization & progressive overload',
+  'Training load management',
+  'Performance testing & monitoring',
+  'Individual training program design',
+];
+
+const knowledge = [
+  { k: 'Exercise physiology', v: 'Energy systems, neuromuscular adaptations, cardiovascular conditioning, fatigue and recovery.' },
+  { k: 'Musculoskeletal anatomy & biomechanics', v: 'Joint mechanics, muscle function, skeletal architecture and movement coordination.' },
+  { k: 'Myofascial anatomy', v: 'Myofascial continuities and how they connect movement across the body, informed by Anatomy Trains.' },
+  { k: 'Strength & conditioning principles', v: 'Force–velocity relationship, progressive overload, periodization, strength and power development.' },
+];
+---
+
+<section id="expertise" class="border-t border-rule bg-paper px-5 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto grid max-w-6xl gap-14 md:grid-cols-12 md:gap-12">
+    <div class="min-w-0 md:col-span-5">
+      <h2 class="display text-5xl sm:text-6xl">Core skills</h2>
+      <ul class="mt-8 border-t border-rule">
+        {competencies.map((c) => (
+          <li class="border-b border-rule py-3 font-semibold">{c}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="min-w-0 md:col-span-7">
+      <h2 class="display text-5xl sm:text-6xl">Scientific base</h2>
+      <dl class="mt-8 space-y-8">
+        {knowledge.map((n) => (
+          <div class="border-l-4 border-plate pl-5">
+            <dt class="text-xl font-bold leading-snug">{n.k}</dt>
+            <dd class="mt-2 max-w-[56ch] leading-relaxed text-steel">{n.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

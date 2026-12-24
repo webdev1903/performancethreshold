@@ -1,0 +1,50 @@
+---
+import { contact } from '../data/profile';
+const year = new Date().getFullYear();
+
+const rows = [
+  { k: 'WhatsApp', v: contact.phone, href: contact.whatsapp },
+  { k: 'Phone', v: contact.phone, href: contact.tel },
+  { k: 'Email', v: contact.email, href: `mailto:${contact.email}` },
+  { k: 'Location', v: contact.location },
+];
+---
+
+<footer id="contact" class="bg-graphite px-5 pb-10 pt-20 text-chalk sm:px-8 sm:pt-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="min-w-0 md:col-span-6">
+        <h2 class="display text-[clamp(3rem,11vw,6rem)]">Book a consultation</h2>
+        <p class="mt-6 max-w-[44ch] text-lg text-chalk/75">
+          Tell me your goals and your training history. We start with an assessment and build the
+          program from there.
+        </p>
+        <a href={contact.whatsapp} class="btn mt-8 w-full bg-chalk text-graphite hover:bg-plate-light sm:w-auto">
+          Message on WhatsApp
+        </a>
+      </div>
+
+      <dl class="min-w-0 md:col-span-6 md:pt-3">
+        {rows.map((r) => (
+          <div class="grid gap-1 border-t border-chalk/20 py-5 sm:grid-cols-[8rem_1fr] sm:gap-4">
+            <dt class="text-sm text-chalk/60">{r.k}</dt>
+            <dd class="min-w-0 break-words text-lg font-semibold">
+              {r.href ? (
+                <a href={r.href} class="underline decoration-chalk/30 underline-offset-4 hover:text-plate-light hover:decoration-plate-light">
+                  {r.v}
+                </a>
+              ) : (
+                r.v
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="mt-20 flex flex-col gap-2 border-t border-chalk/20 pt-6 text-sm text-chalk/60 sm:flex-row sm:justify-between">
+      <span>© {year} Akshay Waghmare</span>
+      <span>{contact.site}</span>
+    </div>
+  </div>
+</footer>

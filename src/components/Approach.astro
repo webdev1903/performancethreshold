@@ -1,0 +1,68 @@
+---
+import Photo from './Photo.astro';
+
+const principles = [
+  { title: 'Science-led coaching', body: 'Exercise choices come from exercise physiology, biomechanics and musculoskeletal anatomy.' },
+  { title: 'Individual programming', body: 'Each program starts from your goals, your physical capacity and how you move.' },
+  { title: 'Evidence-informed practice', body: 'Progressive overload, periodization and load monitoring guide each training block.' },
+  { title: 'Continuous development', body: 'I keep studying and update my methods as the evidence moves forward.' },
+];
+
+const steps = [
+  { title: 'Assess', body: 'Check movement quality, mobility, stability and any physical limitations.' },
+  { title: 'Plan', body: 'Design a personal program around your goals, capacity and movement needs.' },
+  { title: 'Train', body: 'Coach technique in every session and modify exercises where needed.' },
+  { title: 'Test and progress', body: 'Monitor training load, retest, and progress the program through periodization.' },
+];
+
+const tools = ['Jump mats', 'Timing gates', 'Heart-rate monitoring systems'];
+---
+
+<section id="approach" class="border-t border-rule px-5 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="display text-5xl sm:text-6xl">How I coach</h2>
+
+    <div class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {principles.map((p) => (
+        <div class="min-w-0 border-t border-graphite pt-5">
+          <h3 class="text-lg font-bold leading-snug">{p.title}</h3>
+          <p class="mt-2 leading-relaxed text-steel">{p.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-20 grid gap-10 md:grid-cols-12 md:gap-12">
+      <div class="min-w-0 md:col-span-6">
+        <h3 class="display text-4xl sm:text-5xl">How a program runs</h3>
+        <ol class="mt-8">
+          {steps.map((s, i) => (
+            <li class="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-rule py-5 first:pt-0">
+              <span class="display text-4xl text-plate" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h4 class="text-lg font-bold">{s.title}</h4>
+                <p class="mt-1 leading-relaxed text-steel">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="min-w-0 md:col-span-6">
+        <Photo
+          src="/images/coach-drill.jpg"
+          alt="Akshay watching a client run a hurdle hop drill"
+          need="Akshay coaching a client through a hurdle drill. Horizontal."
+          class="aspect-[16/9] w-full"
+        />
+        <div class="mt-6">
+          <p class="font-bold">Performance testing tools</p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {tools.map((t) => (
+              <li class="rounded-full border border-graphite/30 px-3 py-1 text-sm">{t}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

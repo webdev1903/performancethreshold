@@ -1,0 +1,83 @@
+---
+const roles = [
+  {
+    title: 'Head Strength & Conditioning Coach',
+    place: 'The Bay Club, BKC, Mumbai',
+    dates: 'December 2024 – Present',
+    points: [
+      'Lead individual strength and conditioning programs for HNIs, celebrities, senior corporate executives and business leaders.',
+      'Design and run personal training programs based on each client’s goals, physical capacity and movement needs.',
+      'Apply exercise physiology, biomechanics and musculoskeletal anatomy to exercise selection and program design.',
+      'Assess movement quality, mobility, stability and physical limitations to guide exercise modifications.',
+      'Manage progression through progressive overload, periodization and workload monitoring.',
+      'Work with fitness and allied health professionals for a complete approach to client performance.',
+    ],
+  },
+  {
+    title: 'Junior Strength & Conditioning Coach',
+    place: 'Optimum Performance, The Bay Club, BKC, Mumbai',
+    dates: 'November 2022 – November 2024',
+    points: [
+      'Assisted the Head Coach with physical assessments, program design and training delivery.',
+      'Supported training programs for athletes in racket sports, swimming, basketball and volleyball.',
+      'Assisted with movement assessments, exercise modifications and training-load monitoring.',
+      'Used performance testing tools: jump mats, timing gates and heart-rate monitoring systems.',
+      'Worked with coaches and allied professionals to support athlete development.',
+    ],
+  },
+  {
+    title: 'Personal Trainer',
+    place: 'One More Rep Gym & Fitness Studio, Bhiwandi',
+    dates: '2019 – 2022',
+    points: [
+      'Designed individual fitness and resistance-training programs.',
+      'Coached exercise technique, movement fundamentals and strength development.',
+      'Guided clients through progressive plans based on their fitness level and goals.',
+      'Taught clients about training consistency, exercise execution and physical conditioning.',
+    ],
+  },
+];
+
+const credentials = [
+  { title: 'Certified Strength and Conditioning Specialist (CSCS)', by: 'National Strength and Conditioning Association (NSCA)', date: 'December 2023' },
+  { title: 'Level 0 Certification', by: 'Mumbai Cricket Association (MCA)', date: 'April 2024' },
+  { title: 'Bachelor of Engineering, Computer Engineering', by: 'Sandip Institute of Technology and Research Centre, Savitribai Phule Pune University', date: '2018 – 2022' },
+];
+---
+
+<section id="experience" class="border-t border-rule px-5 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="display text-5xl sm:text-6xl">Experience</h2>
+
+    <ol class="mt-12">
+      {roles.map((r) => (
+        <li class="grid gap-3 border-t border-graphite py-8 md:grid-cols-12 md:gap-10">
+          <p class="text-sm font-semibold text-plate md:col-span-3 md:pt-1">{r.dates}</p>
+          <div class="min-w-0 md:col-span-9">
+            <h3 class="display text-3xl sm:text-4xl">{r.title}</h3>
+            <p class="mt-1 text-steel">{r.place}</p>
+            <ul class="mt-5 max-w-[68ch] space-y-2 leading-relaxed">
+              {r.points.map((p) => (
+                <li class="flex gap-3">
+                  <span aria-hidden="true" class="mt-[0.75em] h-0.5 w-3 shrink-0 bg-plate"></span>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <h2 id="credentials" class="display mt-16 text-4xl sm:text-5xl">Certifications and education</h2>
+    <ul class="mt-8 grid gap-6 md:grid-cols-3">
+      {credentials.map((c) => (
+        <li class="min-w-0 rounded-sm border border-rule bg-paper p-6">
+          <p class="text-sm text-steel">{c.date}</p>
+          <h3 class="mt-2 text-lg font-bold leading-snug">{c.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-steel">{c.by}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

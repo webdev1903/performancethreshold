@@ -1,93 +1,118 @@
 ---
-const coach = {
-  name: 'Akshay Waghmare',
-  designation: 'Strength & Conditioning Coach',
-  bio: `[Placeholder bio — 3 to 5 sentences. Talk about origin: athletic background, what drew them to coaching, philosophy of training, who they work with. Voice should sound like the coach themself, calm and certain.]`,
-  stats: [
-    { label: 'Experience', value: '12+', suffix: 'yrs' },
-    { label: 'Athletes coached', value: '200', suffix: '+' },
-  ],
-  credentials: [
-    'NSCA — Certified Strength & Conditioning Specialist (CSCS)',
-    'FRC — Functional Range Conditioning Mobility Specialist',
-    'USAW Level 1 Sports Performance Coach',
-    'B.Sc. — Sports & Exercise Science',
-  ],
-};
+const slides = [
+  { src: '/images/coach-training.jpg', alt: 'Akshay guiding a client through a kneeling dumbbell press at The Bay Club' },
+  { src: '/images/coach-squat.jpg', alt: 'Akshay cueing a client through an overhead plate squat' },
+];
+
+const facts = [
+  { k: 'Certification', v: 'CSCS, National Strength and Conditioning Association (NSCA)' },
+  { k: 'Current role', v: 'Head Strength & Conditioning Coach, The Bay Club, BKC' },
+  { k: 'Coaching since', v: '2019' },
+  { k: 'Location', v: 'BKC, Mumbai' },
+];
 ---
 
-<section
-  id="about"
-  class="relative min-h-dvh flex items-center px-6 sm:px-10 py-24 sm:py-32 border-t border-bone/5"
->
-  <div class="mx-auto max-w-7xl w-full grid md:grid-cols-12 gap-10 md:gap-16 items-center">
-    <!-- portrait -->
-    <div class="md:col-span-5 relative">
-      <div class="relative aspect-[4/5] w-full overflow-hidden">
-        <img
-          src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80"
-          alt="Coach portrait"
-          class="absolute inset-0 w-full h-full object-cover grayscale contrast-110 saturate-0"
-          loading="lazy"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent"></div>
+<section id="about" class="border-t border-rule px-5 py-20 sm:px-8 sm:py-28">
+  <div class="mx-auto grid max-w-6xl items-start gap-10 md:grid-cols-12 md:gap-12">
+    <div id="aboutSlides" class="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-rule/60 md:order-2 md:col-span-5">
+      <div
+        data-track
+        class="track flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+        aria-label="Photos of Akshay coaching"
+        role="region"
+        tabindex="0"
+      >
+        {slides.map((sl) => (
+          <img
+            src={sl.src}
+            alt={sl.alt}
+            class="h-full w-full shrink-0 snap-center object-cover"
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+          />
+        ))}
       </div>
-      <div class="absolute -top-4 -left-4 sm:-top-6 sm:-left-6 hidden sm:block">
-        <div class="font-display italic text-[5rem] sm:text-[7rem] leading-none text-rust-soft/15 select-none">
-          02
-        </div>
-      </div>
-      <div class="absolute -bottom-4 -right-4 hidden sm:flex flex-col items-end font-mono text-[0.65rem] uppercase tracking-[0.32em] text-bone-dim">
-        <span>Portrait</span>
-        <span class="text-bone-soft">— Studio, 2024</span>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 flex gap-2 bg-gradient-to-t from-graphite/50 to-transparent px-4 pb-3 pt-10">
+        {slides.map((_, i) => (
+          <button
+            type="button"
+            data-dot={i}
+            aria-label={`Show photo ${i + 1}`}
+            class="dot pointer-events-auto py-2"
+          ><span class="block h-[3px] w-7 rounded-sm bg-white"></span></button>
+        ))}
       </div>
     </div>
 
-    <!-- copy -->
-    <div class="md:col-span-7">
-      <div class="flex items-center gap-4 mb-8">
-        <span class="h-px w-12 bg-rust-soft"></span>
-        <span class="font-mono text-xs uppercase tracking-[0.32em] text-bone-dim">02 — Who Am I</span>
+    <div class="min-w-0 md:col-span-7">
+      <h2 class="display text-5xl sm:text-6xl">About</h2>
+      <div class="mt-8 max-w-[60ch] space-y-5 text-lg leading-relaxed">
+        <p>
+          I am a CSCS-certified strength and conditioning specialist. I work as Head Strength &amp;
+          Conditioning Coach, delivering personal training programs for high-net-worth individuals,
+          celebrities, senior corporate executives and business leaders.
+        </p>
+        <p class="text-steel">
+          I combine practical coaching with a scientific base in exercise physiology, biomechanics and
+          musculoskeletal anatomy. Every program is structured and evidence-informed. The aim is
+          strength, physical performance, movement quality and long-term physical capacity.
+        </p>
       </div>
 
-      <h2 class="font-display font-light text-balance leading-[0.92] tracking-[-0.015em] text-5xl sm:text-7xl">
-        {coach.name}
-      </h2>
-      <p class="mt-3 font-display italic text-xl sm:text-2xl text-rust-soft">
-        {coach.designation}
-      </p>
-
-      <p class="mt-8 max-w-xl text-bone-dim leading-relaxed">
-        {coach.bio}
-      </p>
-
-      <dl class="mt-10 grid grid-cols-2 gap-6 max-w-md">
-        {coach.stats.map((s) => (
-          <div class="border-l border-bone/15 pl-4">
-            <dt class="font-mono text-[0.65rem] uppercase tracking-[0.32em] text-bone-soft">
-              {s.label}
-            </dt>
-            <dd class="mt-2 font-display text-4xl sm:text-5xl leading-none">
-              {s.value}
-              <span class="text-rust-soft text-2xl align-top">{s.suffix}</span>
-            </dd>
+      <dl class="mt-10 grid gap-x-8 gap-y-5 border-t border-rule pt-8 sm:grid-cols-2">
+        {facts.map((f) => (
+          <div>
+            <dt class="text-sm text-steel">{f.k}</dt>
+            <dd class="mt-1 font-semibold leading-snug">{f.v}</dd>
           </div>
         ))}
       </dl>
-
-      <div class="mt-12 pt-8 border-t border-bone/10">
-        <h3 class="font-mono text-[0.65rem] uppercase tracking-[0.32em] text-bone-soft mb-4">
-          Credentials
-        </h3>
-        <ul class="space-y-2 text-sm text-bone-dim">
-          {coach.credentials.map((c) => (
-            <li class="flex gap-3">
-              <span class="text-rust-soft mt-2 h-px w-3 shrink-0 bg-current"></span>
-              <span>{c}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .track { scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .dot span { opacity: 0.4; transition: opacity 0.3s; }
+  .dot[aria-current='true'] span { opacity: 1; }
+</style>
+
+<script>
+  const box = document.getElementById('aboutSlides')!;
+  const track = box.querySelector<HTMLElement>('[data-track]')!;
+  const dots = [...box.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DELAY = 3000;
+  let index = 0;
+  let hover = false;
+  let timer = 0;
+
+  const go = (n: number) =>
+    track.scrollTo({ left: n * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+
+  const mark = () => {
+    index = Math.round(track.scrollLeft / track.clientWidth);
+    dots.forEach((d, i) => d.setAttribute('aria-current', String(i === index)));
+  };
+
+  // Restart the countdown after any swipe or tap, so auto-advance never fights the user.
+  const restart = () => {
+    clearInterval(timer);
+    if (reduce) return;
+    timer = window.setInterval(() => {
+      if (!hover && !document.hidden) go((index + 1) % dots.length);
+    }, DELAY);
+  };
+
+  track.addEventListener('scroll', mark, { passive: true });
+  track.addEventListener('pointerdown', restart, { passive: true });
+  track.addEventListener('touchstart', restart, { passive: true });
+  box.addEventListener('mouseenter', () => (hover = true));
+  box.addEventListener('mouseleave', () => (hover = false));
+  dots.forEach((d, i) => d.addEventListener('click', () => { go(i); restart(); }));
+
+  mark();
+  restart();
+</script>

@@ -1,80 +1,112 @@
 ---
-// Drop your video file at: public/hero.mp4 (mp4, h.264, muted, ~10-30s loop, ≤ 8 MB recommended)
-// Optional poster image: public/hero-poster.jpg
+import Photo from './Photo.astro';
+import { contact } from '../data/profile';
+
+// Force–velocity curve (Hill-type hyperbola, normalized): F = (1 - v) / (1 + 3v)
+const F = (v: number) => (1 - v) / (1 + 3 * v);
+const qualities = [
+  { v: 0.04, label: 'Max strength' },
+  { v: 0.15, label: 'Strength–speed' },
+  { v: 0.33, label: 'Power' },
+  { v: 0.6, label: 'Speed–strength' },
+  { v: 0.92, label: 'Speed' },
+];
+
+function chart(w: number, h: number) {
+  const [l, r, t, b] = [24, 24, 40, 36];
+  const x = (v: number) => l + v * (w - l - r);
+  const y = (f: number) => t + (1 - f) * (h - t - b);
+  const path = Array.from({ length: 61 }, (_, i) => i / 60)
+    .map((v, i) => `${i ? 'L' : 'M'}${x(v).toFixed(1)},${y(F(v)).toFixed(1)}`)
+    .join('');
+  const pts = qualities.map((q, i) => ({
+    ...q,
+    cx: x(q.v),
+    cy: y(F(q.v)),
+    last: i === qualities.length - 1,
+  }));
+  return { w, h, l, r, t, b, path, pts };
+}
+
+const variants = [
+  { ...chart(360, 260), cls: 'mx-auto max-w-md lg:hidden', font: 12 },
+  { ...chart(1100, 300), cls: 'hidden lg:block', font: 14 },
+];
 ---
 
-<section id="hero" class="relative h-dvh min-h-[640px] w-full overflow-hidden">
-  <!-- fallback poster (shown if video missing/loading) -->
-  <div
-    class="absolute inset-0 bg-cover bg-center"
-    style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1920&q=80');"
-  ></div>
-
-  <video
-    class="absolute inset-0 w-full h-full object-cover"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-    poster="/hero-poster.jpg"
-  >
-    <source src="/hero.mp4" type="video/mp4" />
-  </video>
-
-  <!-- overlays -->
-  <div class="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/55 to-ink"></div>
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,transparent_0%,rgba(13,12,10,0.6)_70%)]"></div>
-
-  <!-- content -->
-  <div class="relative h-full mx-auto max-w-7xl px-6 sm:px-10 flex flex-col">
-    <div class="flex-1 flex flex-col justify-end pb-16 sm:pb-24">
-      <div class="flex items-center gap-4 mb-8">
-        <span class="h-px w-12 bg-rust-soft"></span>
-        <span class="font-mono text-[0.7rem] sm:text-xs uppercase tracking-[0.32em] text-bone-dim">
-          01 — The Programme
-        </span>
-      </div>
-
-      <h1 class="font-display font-light text-balance leading-[0.86] tracking-[-0.02em] text-[clamp(3rem,11vw,10.5rem)]">
-        Performance<br />
-        <span class="italic text-rust-soft">Threshold</span>
-      </h1>
-
-      <p class="mt-8 max-w-xl text-base sm:text-lg text-bone-dim font-light leading-relaxed">
-        [Placeholder description — one or two sentences. Replace with the coach's
-        positioning statement: what they train, who for, what changes.]
+<section id="top" class="px-5 pb-14 pt-24 sm:px-8 sm:pt-28 lg:pb-20">
+  <div class="mx-auto grid max-w-6xl items-end gap-8 md:grid-cols-12 md:gap-10">
+    <div class="min-w-0 md:col-span-7">
+      <p class="text-sm text-steel sm:text-base">CSCS-certified strength &amp; conditioning specialist, Mumbai</p>
+      <h1 class="display mt-3 text-[clamp(3.75rem,17vw,9.5rem)]">Akshay<br />Waghmare</h1>
+      <p class="mt-6 max-w-[36ch] text-lg leading-snug sm:text-xl">
+        Individual strength and conditioning programs, built on exercise physiology, biomechanics and
+        movement assessment.
       </p>
-
-      <div class="mt-10 flex flex-wrap items-center gap-6">
-        <a
-          href="#offerings"
-          class="group inline-flex items-center gap-3 px-6 py-3 border border-bone/20 hover:border-rust-soft hover:bg-rust/10 transition-colors font-mono text-xs uppercase tracking-[0.22em]"
-        >
-          See programs
-          <span class="transition-transform group-hover:translate-x-1">→</span>
-        </a>
-        <a
-          href="#about"
-          class="font-mono text-xs uppercase tracking-[0.22em] text-bone-dim hover:text-bone transition-colors"
-        >
-          About the coach
-        </a>
+      <p class="mt-4 max-w-[52ch] text-steel">
+        Head Strength &amp; Conditioning Coach at The Bay Club, BKC. I coach business leaders, senior
+        executives, public figures and athletes.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={contact.whatsapp} class="btn btn-primary">Message on WhatsApp</a>
+        <a href={contact.tel} class="btn btn-ghost">Call {contact.phone}</a>
       </div>
     </div>
 
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-      <span class="font-mono text-[0.65rem] uppercase tracking-[0.32em] text-bone-dim">scroll</span>
-      <span class="h-10 w-px bg-bone/30 relative overflow-hidden">
-        <span class="absolute top-0 left-0 h-4 w-full bg-rust-soft animate-[slide_1.8s_ease-in-out_infinite]"></span>
-      </span>
-    </div>
+    <Photo
+      src="/images/coach-portrait.jpg"
+      alt="Akshay Waghmare, strength and conditioning coach"
+      need="portrait of Akshay in training kit, waist up, facing the camera. Vertical."
+      class="aspect-[4/5] w-full md:col-span-5"
+      eager
+    />
   </div>
-</section>
 
-<style>
-  @keyframes slide {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(250%); }
-  }
-</style>
+  <figure class="mx-auto mt-14 max-w-6xl border-t border-rule pt-8 sm:mt-20">
+    {variants.map((c) => (
+      <svg
+        viewBox={`0 0 ${c.w} ${c.h}`}
+        class:list={['w-full', c.cls]}
+        role="img"
+        aria-label="Force–velocity curve. Force falls as velocity rises, from max strength through power to speed."
+        font-size={c.font}
+      >
+        <path
+          d={`M${c.l},${c.t - 14}V${c.h - c.b}H${c.w - c.r + 8}`}
+          fill="none"
+          stroke="var(--color-rule)"
+          stroke-width="1.5"
+        />
+        <text x={c.l + 8} y={c.t - 18} fill="var(--color-steel)">Force</text>
+        <text x={c.w - c.r} y={c.h - c.b + 24} text-anchor="end" fill="var(--color-steel)">Velocity</text>
+        <path
+          class="fv-line"
+          d={c.path}
+          pathLength="1"
+          fill="none"
+          stroke="var(--color-plate)"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        {c.pts.map((p, i) => (
+          <g class="fv-point" style={`animation-delay:${0.5 + i * 0.22}s`}>
+            <circle cx={p.cx} cy={p.cy} r="5.5" fill="var(--color-chalk)" stroke="var(--color-plate)" stroke-width="2.5" />
+            <text
+              x={p.last ? p.cx - 10 : p.cx + 12}
+              y={p.cy - 12}
+              text-anchor={p.last ? 'end' : 'start'}
+              font-weight="600"
+              fill="var(--color-graphite)"
+            >
+              {p.label}
+            </text>
+          </g>
+        ))}
+      </svg>
+    ))}
+    <figcaption class="mt-5 max-w-[60ch] text-sm text-steel">
+      The force–velocity relationship. Each quality sits at a different point on the curve. A good
+      program trains the points your goals need, in the right order.
+    </figcaption>
+  </figure>
+</section>
