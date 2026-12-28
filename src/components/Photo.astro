@@ -17,12 +17,12 @@ const { src, alt, need, class: cls = '', eager = false, position = 'center' } = 
 const exists = fs.existsSync(path.join(process.cwd(), 'public', src));
 ---
 
-<div class:list={['relative overflow-hidden rounded-sm', cls]}>
+<div class:list={['relative overflow-hidden rounded-sm bg-rule/60', cls]}>
   {exists ? (
     <img
       src={src}
       alt={alt}
-      class:list={['absolute inset-0 h-full w-full object-cover', { 'object-bottom-crop': position === '50% 100%' }]}
+      class="absolute inset-0 h-full w-full object-cover"
       style={`object-position:${position}`}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
@@ -38,12 +38,6 @@ const exists = fs.existsSync(path.join(process.cwd(), 'public', src));
 </div>
 
 <style>
-  .object-bottom-crop {
-    transform: scale(1);
-    transform-origin: center top;
-  }
-
-
   .ph {
     background: repeating-linear-gradient(
       -45deg,
