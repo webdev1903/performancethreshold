@@ -36,39 +36,42 @@ const variants = [
 ---
 
 <section id="top">
-  <!-- Background is a blurred, enlarged copy of the portrait, so the sharp
-       portrait fades into its own surroundings. Same file, no extra download. -->
-  <div class="relative isolate overflow-hidden px-5 pb-14 pt-24 sm:px-8 sm:pt-28 md:pb-20">
+  <!-- Gym fills the whole width: a lightly blurred close-up of the rack and
+       plates behind, the sharp portrait on the right, and a chalk gradient
+       only behind the text. Both layers use the same file. -->
+  <div class="hero relative isolate overflow-hidden md:min-h-[min(100svh,860px)]">
     <img src={portrait} alt="" aria-hidden="true" class="hero-bg absolute inset-0 -z-20 h-full w-full object-cover" />
     <div class="hero-veil absolute inset-0 -z-10"></div>
 
-  <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-12 md:gap-10">
-    <div class="min-w-0 md:col-span-7">
-      <p class="text-sm text-steel sm:text-base">CSCS-certified strength &amp; conditioning specialist, Mumbai</p>
-      <h1 class="display mt-3 text-[clamp(3.75rem,17vw,9.5rem)]">Akshay<br />Waghmare</h1>
-      <p class="mt-6 max-w-[36ch] text-lg leading-snug sm:text-xl">
-        Individual strength and conditioning programs, built on exercise physiology, biomechanics and
-        movement assessment.
-      </p>
-      <p class="mt-4 max-w-[52ch] text-steel">
-        Head Strength &amp; Conditioning Coach at The Bay Club, BKC. I coach business leaders, senior
-        executives, public figures and athletes.
-      </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href={contact.whatsapp} class="btn btn-primary">Message on WhatsApp</a>
-        <a href={contact.tel} class="btn btn-ghost">Call {contact.phone}</a>
-      </div>
+    <div class="hero-photo md:absolute md:inset-y-0 md:right-0 md:w-[55%]">
+      <img
+        src={portrait}
+        alt="Akshay Waghmare, strength and conditioning coach, in the gym at The Bay Club"
+        width="900"
+        height="1125"
+        class="aspect-[4/5] w-full object-cover object-[50%_35%] md:aspect-auto md:h-full"
+        fetchpriority="high"
+      />
     </div>
 
-    <img
-      src={portrait}
-      alt="Akshay Waghmare, strength and conditioning coach, in the gym at The Bay Club"
-      width="900"
-      height="1125"
-      class="hero-portrait mx-auto aspect-[4/5] w-full max-w-sm object-cover md:col-span-5 md:max-w-none"
-      fetchpriority="high"
-    />
-  </div>
+    <div class="relative mx-auto -mt-14 max-w-6xl px-5 pb-16 sm:px-8 md:mt-0 md:flex md:min-h-[min(100svh,860px)] md:items-center md:pb-0 md:pt-16">
+      <div class="min-w-0 md:max-w-[52%]">
+        <p class="text-sm text-graphite/70 sm:text-base">CSCS-certified strength &amp; conditioning specialist, Mumbai</p>
+        <h1 class="display mt-3 text-[clamp(3.75rem,15vw,8.5rem)]">Akshay<br />Waghmare</h1>
+        <p class="mt-6 max-w-[34ch] text-lg leading-snug sm:text-xl">
+          Individual strength and conditioning programs, built on exercise physiology, biomechanics and
+          movement assessment.
+        </p>
+        <p class="mt-4 max-w-[46ch] text-graphite/75">
+          Head Strength &amp; Conditioning Coach at The Bay Club, BKC. I coach business leaders, senior
+          executives, public figures and athletes.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={contact.whatsapp} class="btn btn-primary">Message on WhatsApp</a>
+          <a href={contact.tel} class="btn btn-ghost">Call {contact.phone}</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <figure class="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:pb-20">
@@ -121,31 +124,37 @@ const variants = [
 </section>
 
 <style>
+  /* Zoom into the plates-and-rack edge of the photo, so no blurred copy of
+     Akshay shows behind the text. */
   .hero-bg {
-    filter: blur(40px) saturate(1.15);
-    transform: scale(1.25); /* hides the soft transparent edge blur leaves */
+    filter: blur(6px);
+    object-position: 0% 40%;
+    transform: scale(2.4);
+    transform-origin: left center;
   }
-  /* Chalk layer keeps text readable; bottom fades into the page colour. */
   .hero-veil {
     background:
-      linear-gradient(to bottom, transparent 65%, var(--color-chalk) 100%),
-      linear-gradient(to bottom, rgb(236 237 234 / 0.86) 0%, rgb(236 237 234 / 0.6) 55%, rgb(236 237 234 / 0.6) 100%);
+      linear-gradient(to bottom, transparent 85%, var(--color-chalk) 100%),
+      linear-gradient(to bottom, rgb(236 237 234 / 0.15) 0%, rgb(236 237 234 / 0.8) 45%, rgb(236 237 234 / 0.9) 100%);
+  }
+  .hero-photo img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 50%, transparent 92%);
   }
   @media (min-width: 768px) {
     .hero-veil {
       background:
-        linear-gradient(to bottom, transparent 70%, var(--color-chalk) 100%),
-        linear-gradient(to right, rgb(236 237 234 / 0.9) 0%, rgb(236 237 234 / 0.78) 45%, rgb(236 237 234 / 0.3) 100%);
+        linear-gradient(to bottom, transparent 85%, var(--color-chalk) 100%),
+        linear-gradient(to right, rgb(236 237 234 / 0.88) 0%, rgb(236 237 234 / 0.7) 40%, rgb(236 237 234 / 0) 70%);
     }
-  }
-  /* Feathered edges on all four sides: the sharp photo dissolves into
-     the blurred copy behind it, with no visible frame or shape. */
-  .hero-portrait {
-    --fade-x: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
-    --fade-y: linear-gradient(to bottom, transparent 0%, #000 20%, #000 68%, transparent 100%);
-    -webkit-mask-image: var(--fade-x), var(--fade-y);
-    -webkit-mask-composite: source-in;
-    mask-image: var(--fade-x), var(--fade-y);
-    mask-composite: intersect;
+    /* Fade the left edge into the text side and the bottom into the page. */
+    .hero-photo img {
+      --fade-x: linear-gradient(to right, transparent 0%, #000 30%);
+      --fade-y: linear-gradient(to bottom, #000 82%, transparent 100%);
+      -webkit-mask-image: var(--fade-x), var(--fade-y);
+      -webkit-mask-composite: source-in;
+      mask-image: var(--fade-x), var(--fade-y);
+      mask-composite: intersect;
+    }
   }
 </style>
